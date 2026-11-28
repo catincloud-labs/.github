@@ -31,9 +31,10 @@ permissions:
 
 # The job names below are load-bearing. `markdown` and `closing keywords` are
 # the literal strings the organisation's required-checks ruleset demands of
-# every repository. A rename does not fail -- the check simply never reports,
-# and a check that never reports never blocks a merge. The gate would go quiet
-# rather than red.
+# every repository. A rename does not fail -- the required context simply
+# never reports, and a required check that never reports never passes, so
+# every pull request then waits on it. The gate would go stuck rather than
+# red.
 #
 # ---------------------------------------------------------------------------
 # WHY THE JOBS ARE WRITTEN OUT HERE INSTEAD OF CALLING A SHARED ACTION
