@@ -7,9 +7,10 @@ edges.
 
 One page, `profile/README.md`, which GitHub renders as the organisation's
 profile, plus the minimum needed to lint it and guard its commits. Documents,
-not code: the only code is under `scripts/`, and it is vendored byte copies
-(see *Repo conventions*). There is no build and nothing is deployed. Merging
-to `main` IS the publish.
+not code: the only code is the guards, which are the vendored byte copies
+under `scripts/` (see *Repo conventions*), the `.githooks/commit-msg` hook
+that runs one of them, and the jobs of `.github/workflows/checks.yml`. There
+is no build and nothing is deployed. Merging to `main` IS the publish.
 
 This repository is PUBLIC, and its name gives it organisation-wide reach:
 files in certain positions here become defaults for every other repository in
@@ -22,18 +23,21 @@ not under `.github/`, not under `docs/`: no `CODE_OF_CONDUCT`, `CONTRIBUTING`,
 `SECURITY`, `SUPPORT`, `ACCESSIBILITY`, `PULL_REQUEST_TEMPLATE` (file or
 directory), `ISSUE_TEMPLATE`, `FUNDING.yml`, `VULNERABILITY_REPORT.yml` (or
 `.yaml`) or `DISCUSSION_TEMPLATE/`. No `workflow-templates/` either. Each would
-be inherited by every repository in the organisation that lacks its own,
-private repositories included, with no notice in those repositories. Shared
-files travel by the organisation's template repository, and that is a
-decision, not an oversight.
+be inherited, with no notice, by every repository in the organisation that
+lacks its own, private ones included. Shared files travel by the
+organisation's template repository, and that is a decision, not an oversight.
 
-The check is mechanical and answers by exit status. It reads
-`git ls-files -z`, so no path reaches it in git's quoted form, and it runs at
-the root of a checkout of `main`. It says yes only where the list it read
-holds `profile/README.md` and no health file: a run in the wrong directory, or
-a read that returned nothing, is a no. As in the checklist's item 1, at a
-prompt the printed line is the reading. Each command runs as written in Git
-Bash and in PowerShell.
+A tool that offers to "add a CONTRIBUTING.md" or "set up issue templates" here
+is proposing an organisation-wide change from inside a page repository:
+decline it. A repository that needs one of those files gets its own, in its
+own tree.
+
+The check answers by exit status. It reads `git ls-files -z`, so no path
+reaches it in git's quoted form, and it runs at the root of a checkout of
+`main`. It says yes only where the list it read holds `profile/README.md` and
+no health file: a run in the wrong directory, or a read that returned nothing,
+is a no. As in the checklist's item 1, at a prompt the printed line is the
+reading. Each command runs as written in Git Bash and in PowerShell.
 
 Show it a no before trusting its yes. Given names, it reads them instead of
 the checkout. On these four it must exit 1 and print a line starting `NO,`
@@ -47,17 +51,12 @@ else is a no: a `NO,` line, a traceback, or a shell error.
 
     python -c "import re,subprocess,sys; p=re.compile(r'^(\.github/|docs/)?(CODE_OF_CONDUCT|CONTRIBUTING|SECURITY|SUPPORT|ACCESSIBILITY|PULL_REQUEST_TEMPLATE|ISSUE_TEMPLATE)(\.md\Z|/)|^\.github/(FUNDING\.yml\Z|VULNERABILITY_REPORT\.ya?ml\Z|DISCUSSION_TEMPLATE/)|^workflow-templates/',re.I); n=sys.argv[1:] or [f for f in subprocess.run(['git','ls-files','-z'],capture_output=True,check=True).stdout.decode('utf-8').split('\0') if f]; h=[f for f in n if p.search(f)]; ok='profile/README.md' in n and not h; print('yes,' if ok else 'NO,',len(n),'names read, health files',h); sys.exit(0 if ok else 1)"
 
-A tool that helpfully offers to "add a CONTRIBUTING.md" or "set up issue
-templates" here is proposing an organisation-wide change from inside a page
-repository. Decline it. If a repository needs one of those files, it gets its
-own, in its own tree.
-
 ## The page's boundary
 
 - **The page is ASCII.** Use `-` where an em-dash would go, or restructure the
-  sentence; `...` for an ellipsis; no decorative emoji. The `ascii` job says
-  so on every pull request, and the register matters as much as the encoding: a
-  page asking to be read by a stranger should not read as machine-written.
+  sentence; `...` for an ellipsis; no decorative emoji. The `ascii` job checks
+  the encoding on every pull request. The register matters as much: a page
+  asking to be read by a stranger should not read as machine-written.
 - **Mechanism and shape, never a measurement.** No figure a stranger cannot
   reproduce from a clean checkout, and no count that something else can
   change: hosts, tests, timings, records, dates of observation. A number in a
@@ -272,20 +271,19 @@ heading of its own, after the block.
   one edit made here is Dependabot's: its `pip` entry moves the PyYAML pin in
   `scripts/pull_request_target_requirements.txt`, and the copy then reads as
   drifted until its source moves to the same version.
-- **Markdown lint configuration lives at `.github/markdownlint.json`**, not at
-  the root, and is always passed with `--config` explicitly. A root
-  `.markdownlint.json` is auto-discovered and would read as this repository
-  having decided its own rules; it has decided nothing. Without `--config` the
-  CLI falls back to its own defaults and a local run stops being the CI run:
-
-      npx -y markdownlint-cli2 --config .github/markdownlint.json '*.md' '.github/**/*.md' 'profile/**/*.md'
-
 - **Dependabot moves the one action pin and the one PyYAML pin**, monthly, the
   action pin's pull request grouped. Its pull requests arrive with
   organisation-reading checks red under the Dependabot actor; the
   organisation's practice is close-and-reopen so the same commit re-runs under
   the owner, then merge. Do not add a token to the Dependabot secret store and
   do not make a guard skip that actor.
+- **Markdown lint configuration lives at `.github/markdownlint.json`**, not at
+  the root, and is always passed with `--config`. A root `.markdownlint.json`
+  is auto-discovered and would read as this repository having decided its own
+  rules; it has decided nothing. Without `--config` the CLI falls back to its
+  own defaults and a local run stops being the CI run:
+
+      npx -y markdownlint-cli2 --config .github/markdownlint.json '*.md' '.github/**/*.md' 'profile/**/*.md'
 
 ## The owner's workstation
 
