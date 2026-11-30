@@ -30,10 +30,10 @@ decision, not an oversight.
 The check is mechanical and answers by exit status. It reads
 `git ls-files -z`, so no path reaches it in git's quoted form, and it runs at
 the root of a checkout of `main`. It says yes only where the list it read
-holds `profile/README.md` and no health file: a run in the wrong directory,
-or a read that returned nothing, is a no. As in the checklist's
-item 1, at a prompt the printed line is the reading. Each command runs as
-written in Git Bash and in PowerShell.
+holds `profile/README.md` and no health file: a run in the wrong directory, or
+a read that returned nothing, is a no. As in the checklist's item 1, at a
+prompt the printed line is the reading. Each command runs as written in Git
+Bash and in PowerShell.
 
 Show it a no before trusting its yes. Given names, it reads them instead of
 the checkout. On these four it must exit 1 and print a line starting `NO,`
@@ -281,11 +281,11 @@ heading of its own, after the block.
       npx -y markdownlint-cli2 --config .github/markdownlint.json '*.md' '.github/**/*.md' 'profile/**/*.md'
 
 - **Dependabot moves the one action pin and the one PyYAML pin**, monthly, the
-  action pin's pull request grouped. Its pull
-  requests arrive with organisation-reading checks red under the Dependabot
-  actor; the organisation's practice is close-and-reopen so the same commit
-  re-runs under the owner, then merge. Do not add a token to the Dependabot
-  secret store and do not make a guard skip that actor.
+  action pin's pull request grouped. Its pull requests arrive with
+  organisation-reading checks red under the Dependabot actor; the
+  organisation's practice is close-and-reopen so the same commit re-runs under
+  the owner, then merge. Do not add a token to the Dependabot secret store and
+  do not make a guard skip that actor.
 
 ## The owner's workstation
 
