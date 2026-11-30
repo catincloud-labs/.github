@@ -32,12 +32,12 @@ is proposing an organisation-wide change from inside a page repository:
 decline it. A repository that needs one of those files gets its own, in its
 own tree.
 
-The check answers by exit status. It reads `git ls-files -z`, so no path
-reaches it in git's quoted form, and it runs at the root of a checkout of
-`main`. It says yes only where the list it read holds `profile/README.md` and
-no health file: a run in the wrong directory, or a read that returned nothing,
-is a no. As in the checklist's item 1, at a prompt the printed line is the
-reading. Each command runs as written in Git Bash and in PowerShell.
+The health-file check answers by exit status. It reads `git ls-files -z`, so
+no path reaches it in git's quoted form, and it runs at the root of a checkout
+of `main`. It says yes only where the list it read holds `profile/README.md`
+and no health file: a run in the wrong directory, or a read that returned
+nothing, is a no. As in the checklist's item 1, at a prompt the printed line
+is the reading. Each command runs as written in Git Bash and in PowerShell.
 
 Show it a no before trusting its yes. Given names, it reads them instead of
 the checkout. On these four it must exit 1 and print a line starting `NO,`
