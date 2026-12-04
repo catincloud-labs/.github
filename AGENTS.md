@@ -104,6 +104,14 @@ below was paid for here:
 
 - **Branch per change** off `main`. Never commit to `main` directly.
 - **Conventional commits** (`docs:`, `chore:`, ...) with a body explaining why.
+- **A pull request carries exactly one `deploy:` label and one `review:`
+  label.** The `deploy:` label states what merging does to a running system,
+  a fact about the change. The `review:` label is a clock, applied by hand and
+  read by no guard. Each label's description, not this file, says which value
+  fits; `gh label list --repo catincloud-labs/.github` prints them. No
+  workflow here checks either label, so review reads them: read 2026-12-04,
+  `git grep -c -E "deploy-label|check_deploy_label" origin/main --
+  .github/workflows` printed nothing.
 - **A title is a git artifact. PR and issue titles take the commit form:**
   `type(scope): summary` - lowercase after the colon, one clause, at most 100
   characters, no trailing period. A PR title lands in the commit that history
