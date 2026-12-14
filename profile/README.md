@@ -140,7 +140,7 @@ Source, issues and the design argument are at
 
 ## Who
 
-David Anaya. <https://github.com/catincloudlabs>
+David Anaya. <https://github.com/davehasacat>
 
 Website: <https://catincloudlabs.com/gh>
 
